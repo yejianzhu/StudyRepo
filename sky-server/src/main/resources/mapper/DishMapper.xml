@@ -4,8 +4,24 @@
 
 <mapper namespace="com.sky.mapper.DishMapper">
     <insert id="insert" useGeneratedKeys="true" keyProperty="id">
-        insert into dish(name,category_id,price,image,description,status,create_time,update_time,create_user,update_user)
-        values
-        (#{name},#{categoryId},#{price},#{image},#{description},#{status},#{createTime},#{updateTime},#{createUser},#{updateUser})
+        insert into dish(name, category_id, price, image, description, status, create_time, update_time, create_user,
+                         update_user)
+        values (#{name}, #{categoryId}, #{price}, #{image}, #{description}, #{status}, #{createTime}, #{updateTime},
+                #{createUser}, #{updateUser})
     </insert>
+
+    <!--这个多表查询中,dish表和category表有一个相同的字段:name,导致查询结果无法有效映射到实体类DishVO中-->
+    <!--解决的办法是给category表的name字段取个别名,以符合驼峰映射-->
+    <select id="dishPage" resultType="com.sky.vo.DishVO">
+        select
+        dish.id,dish.name,dish.category_id,dish.price,dish.image,dish.description,dish.`status`,dish.update_time,category.name
+        as categoryName
+        from dish join category on dish.category_id=category.id
+        <where>
+            <if test="name != null">and dish.name like concat('%',#{name},'%')</if>
+            <if test="categoryId != null">and dish.category_id = #{categoryId}</if>
+            <if test="status != null">and dis.status = #{status}</if>
+        </where>
+        order by dish.create_time desc
+    </select>
 </mapper>

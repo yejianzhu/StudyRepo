@@ -11,7 +11,7 @@ public class DishPageQueryDTO implements Serializable {
 
     private int pageSize;
 
-    private String name;
+    private String name;//菜品名称
 
     //分类id
     private Integer categoryId;

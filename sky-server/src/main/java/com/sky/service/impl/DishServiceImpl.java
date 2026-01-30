@@ -1,12 +1,17 @@
 package com.sky.service.impl;
 
+import com.github.pagehelper.Page;
+import com.github.pagehelper.PageHelper;
 import com.sky.constant.StatusConstant;
 import com.sky.dto.DishDTO;
+import com.sky.dto.DishPageQueryDTO;
 import com.sky.entity.Dish;
 import com.sky.entity.DishFlavor;
 import com.sky.mapper.DishFlavorMapper;
 import com.sky.mapper.DishMapper;
+import com.sky.result.PageResult;
 import com.sky.service.DishService;
+import com.sky.vo.DishVO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -49,9 +54,26 @@ public class DishServiceImpl implements DishService {
         //判断一下集合是否为空,因为口味不是必须的
         if (dishFlavors != null && !dishFlavors.isEmpty()) {
             //批量插入之前,循环赋值dishId给集合中的每一个元素
-            dishFlavors.forEach(dishFlavor -> {dishFlavor.setDishId(dishId);});
+            dishFlavors.forEach(dishFlavor -> {
+                dishFlavor.setDishId(dishId);
+            });
             //向口味表插入多条数据,batch意为批量插入
             dishFlavorMapper.insertBatch(dishFlavors);
         }
+    }
+
+    /**
+     * 分页查询菜品
+     * @param dishPageQueryDTO
+     * @return
+     */
+    @Override
+    public PageResult dishPage(DishPageQueryDTO dishPageQueryDTO) {
+        //开始分页
+        PageHelper.startPage(dishPageQueryDTO.getPage(), dishPageQueryDTO.getPageSize());
+        //分页查询
+        Page<DishVO> rows = dishMapper.dishPage(dishPageQueryDTO);
+        //返回分页查询结果
+        return new PageResult(rows.getTotal(), rows.getResult());
     }
 }
