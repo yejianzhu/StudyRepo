@@ -1,0 +1,57 @@
+package com.sky.service.impl;
+
+import com.sky.constant.StatusConstant;
+import com.sky.dto.DishDTO;
+import com.sky.entity.Dish;
+import com.sky.entity.DishFlavor;
+import com.sky.mapper.DishFlavorMapper;
+import com.sky.mapper.DishMapper;
+import com.sky.service.DishService;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Service
+public class DishServiceImpl implements DishService {
+    @Autowired
+    private DishMapper dishMapper;
+    @Autowired
+    private DishFlavorMapper dishFlavorMapper;
+
+    /**
+     * 新增菜品及口味
+     * 涉及对两张表的insert操作,使用@Transactional创建事务,保证原子性
+     *
+     * @param dishDTO
+     */
+    @Override
+    @Transactional
+    public void addDishAndFlavor(DishDTO dishDTO) {
+        Dish dish = new Dish();
+        BeanUtils.copyProperties(dishDTO, dish);//对象属性拷贝
+        //默认禁售
+        dish.setStatus(StatusConstant.DISABLE);
+        //向菜品表插入一条数据
+        dishMapper.insert(dish);
+
+        //插入完成后,根据主键返回,自动将主键赋给dish(持久层方法形参)的对应属性
+        //主键返回是指,在插入一条数据前后程序中的实体类并没有指定id,需要使用注解或标签属性的方式为实体类的id自动赋与插入数据库后生成的id
+        //<insert>标签的三个属性:useGeneratedKeys="true":开启主键返回;keyProperty="id":指定实体类中对应主键名称;keyColumn="id":指定数据库表的主键名称
+        //@Options注解(加在持久层方法上对方法形参进行主键返回):useGeneratedKeys="true":开启主键返回;keyProperty="id":指定实体类中对应主键名称;keyColumn="id":指定数据库表的主键名称
+        Long dishId = dish.getId();
+
+
+        //取出口味集合
+        List<DishFlavor> dishFlavors = dishDTO.getFlavors();
+        //判断一下集合是否为空,因为口味不是必须的
+        if (dishFlavors != null && !dishFlavors.isEmpty()) {
+            //批量插入之前,循环赋值dishId给集合中的每一个元素
+            dishFlavors.forEach(dishFlavor -> {dishFlavor.setDishId(dishId);});
+            //向口味表插入多条数据,batch意为批量插入
+            dishFlavorMapper.insertBatch(dishFlavors);
+        }
+    }
+}

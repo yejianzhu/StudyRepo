@@ -102,8 +102,7 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     /**
-     * 根据类型查询
-     *  不知道这个接口用在哪里
+     * 根据类型查询分类
      * @param type
      * @return
      */

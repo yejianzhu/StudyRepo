@@ -21,6 +21,7 @@ public class AliOssUtil {
 
     /**
      * 文件上传
+     * 阿里云OSS工具类
      *
      * @param bytes
      * @param objectName

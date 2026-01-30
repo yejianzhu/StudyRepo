@@ -70,7 +70,7 @@ public class CategoryController {
     }
 
     /**
-     * 根据类型查询
+     * 根据类型查询,用于菜品管理模块的新增菜品的分类选择操作
      * @param type
      * @return
      */
