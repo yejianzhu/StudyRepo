@@ -2,13 +2,16 @@ package com.sky.service.impl;
 
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
+import com.sky.constant.MessageConstant;
 import com.sky.constant.StatusConstant;
 import com.sky.dto.DishDTO;
 import com.sky.dto.DishPageQueryDTO;
 import com.sky.entity.Dish;
 import com.sky.entity.DishFlavor;
+import com.sky.exception.DeletionNotAllowedException;
 import com.sky.mapper.DishFlavorMapper;
 import com.sky.mapper.DishMapper;
+import com.sky.mapper.SetmealDishMapper;
 import com.sky.result.PageResult;
 import com.sky.service.DishService;
 import com.sky.vo.DishVO;
@@ -25,6 +28,8 @@ public class DishServiceImpl implements DishService {
     private DishMapper dishMapper;
     @Autowired
     private DishFlavorMapper dishFlavorMapper;
+    @Autowired
+    private SetmealDishMapper setmealDishMapper;
 
     /**
      * 新增菜品及口味
@@ -64,6 +69,7 @@ public class DishServiceImpl implements DishService {
 
     /**
      * 分页查询菜品
+     *
      * @param dishPageQueryDTO
      * @return
      */
@@ -75,5 +81,30 @@ public class DishServiceImpl implements DishService {
         Page<DishVO> rows = dishMapper.dishPage(dishPageQueryDTO);
         //返回分页查询结果
         return new PageResult(rows.getTotal(), rows.getResult());
+    }
+
+    /**
+     * 批量删除菜品
+     *
+     * @param ids
+     */
+    @Override
+    @Transactional
+    public void deleteDishAndFlavor(List<Long> ids) {
+        //判断菜品是否处于起售状态,如果有一个菜品处于起售状态,则不能删除,抛出异常
+        List<Integer> statusList = dishMapper.getStatusListByIds(ids);
+        for (Integer status : statusList) {
+            if (status.equals(StatusConstant.DISABLE)) {
+                throw new DeletionNotAllowedException(MessageConstant.DISH_ON_SALE);
+            }
+        }
+        //判断是否关联套餐,如果有一个菜品关联了套餐,则不能删除,抛出异常
+        List<Long> setmealIds = setmealDishMapper.getSetmealIdsByDishIds(ids);
+        if (setmealIds != null && !setmealIds.isEmpty()) {
+            throw new DeletionNotAllowedException(MessageConstant.DISH_BE_RELATED_BY_SETMEAL);
+        }
+        //根据菜品id批量删除菜品以及菜品关联的口味
+        dishMapper.deleteById(ids);
+        dishFlavorMapper.deleteByDishId(ids);
     }
 }

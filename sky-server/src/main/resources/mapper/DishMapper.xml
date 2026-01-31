@@ -24,4 +24,19 @@
         </where>
         order by dish.create_time desc
     </select>
+
+    <!--根据菜品id批量删除菜品-->
+    <delete id="deleteById" parameterType="java.lang.Long">
+        delete from dish where id in
+        <foreach collection="ids" item="dishId" separator="," open="(" close=")">
+            #{dishId}
+        </foreach>
+    </delete>
+
+    <select id="getStatusListByIds" resultType="java.lang.Integer">
+        select status from dish where id in
+        <foreach collection="ids" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </select>
 </mapper>

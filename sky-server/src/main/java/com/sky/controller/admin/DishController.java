@@ -9,6 +9,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 /**
  * 菜品管理
  */
@@ -45,5 +47,19 @@ public class DishController {
         log.info("菜品分页查询:{}", dishPageQueryDTO);
         PageResult pageResult = dishService.dishPage(dishPageQueryDTO);
         return Result.success(pageResult);
+    }
+
+    /**
+     * 批量删除菜品,有多个相同类型的请求参数时,使用集合List接受,并使用@RequestParam注解标识(不是@RequestBody别记混了!!!)
+     * 注解@RequestParam也被用来设置方法形参的默认值,使其能映射到请求参数
+     *
+     * @param ids
+     * @return
+     */
+    @DeleteMapping
+    public Result<Object> deleteDishAndFlavor(@RequestParam List<Long> ids) {
+        log.info("批量删除菜品:{}", ids);
+        dishService.deleteDishAndFlavor(ids);
+        return Result.success();
     }
 }
