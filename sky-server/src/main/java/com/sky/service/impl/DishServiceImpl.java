@@ -20,6 +20,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -106,5 +107,54 @@ public class DishServiceImpl implements DishService {
         //根据菜品id批量删除菜品以及菜品关联的口味
         dishMapper.deleteById(ids);
         dishFlavorMapper.deleteByDishId(ids);
+    }
+
+    /**
+     * 根据菜品id查询菜品及口味
+     *
+     * @param id
+     * @return
+     */
+    @Override
+    public DishVO getDishAndFlavorById(Long id) {
+        //根据id先查询菜品表
+        Dish dish = dishMapper.getDishById(id);
+        //再根据id查询口味
+        List<DishFlavor> flavors = dishFlavorMapper.getFlavorsByDishId(id);
+        //封装信息
+        DishVO dishVO = new DishVO();
+        BeanUtils.copyProperties(dish, dishVO);//对象属性拷贝
+        dishVO.setFlavors(flavors);
+        return dishVO;
+    }
+
+    /**
+     * 修改菜品信息及口味
+     *
+     * @param dishDTO
+     */
+    @Override
+    @Transactional
+    public void updateDishAndFlavor(DishDTO dishDTO) {
+        Dish dish = new Dish();
+        BeanUtils.copyProperties(dishDTO, dish);//对象属性拷贝
+        //修改菜品表
+        dishMapper.updateDish(dish);
+        //先全部删除原有口味
+        List<Long> idList = new ArrayList<>();
+        idList.add(dish.getId());//DishFlavorMapper中根据菜品id删除口味接口的参数是List集合,我这里就不再写一个新的接口了
+        dishFlavorMapper.deleteByDishId(idList);
+        //新增口味
+        List<DishFlavor> dishFlavors = dishDTO.getFlavors();
+        //判断一下集合是否为空,因为口味不是必须的
+        if (dishFlavors != null && !dishFlavors.isEmpty()) {
+            //批量插入之前,循环赋值dishId给集合中的每一个元素
+            //这里必须要设置口味关联的菜品id,因为前端新增口味时,会没有菜品id
+            dishFlavors.forEach(dishFlavor -> {
+                dishFlavor.setDishId(dishDTO.getId());
+            });
+            //向口味表插入多条数据,batch意为批量插入
+            dishFlavorMapper.insertBatch(dishFlavors);
+        }
     }
 }

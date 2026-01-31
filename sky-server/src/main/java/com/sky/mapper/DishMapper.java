@@ -50,4 +50,7 @@ public interface DishMapper {
      * @return
      */
     List<Integer> getStatusListByIds(List<Long> ids);
+
+    @AutoFill(OperationType.UPDATE)
+    void updateDish(Dish dish);
 }

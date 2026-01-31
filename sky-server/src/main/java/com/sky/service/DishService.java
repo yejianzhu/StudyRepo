@@ -3,6 +3,7 @@ package com.sky.service;
 import com.sky.dto.DishDTO;
 import com.sky.dto.DishPageQueryDTO;
 import com.sky.result.PageResult;
+import com.sky.vo.DishVO;
 
 import java.util.List;
 
@@ -12,4 +13,8 @@ public interface DishService {
     PageResult dishPage(DishPageQueryDTO dishPageQueryDTO);
 
     void deleteDishAndFlavor(List<Long> ids);
+
+    DishVO getDishAndFlavorById(Long id);
+
+    void updateDishAndFlavor(DishDTO dishDTO);
 }
