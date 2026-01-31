@@ -157,4 +157,19 @@ public class DishServiceImpl implements DishService {
             dishFlavorMapper.insertBatch(dishFlavors);
         }
     }
+
+    /**
+     * 启用禁用菜品
+     *
+     * @param status
+     * @param id
+     */
+    @Override
+    public void startAndStopDish(Integer status, Long id) {
+        Dish dish = Dish.builder()
+                .id(id)
+                .status(status)
+                .build();
+        dishMapper.updateDish(dish);
+    }
 }

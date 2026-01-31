@@ -89,4 +89,10 @@ public class DishController {
         return Result.success();
     }
 
+    @PostMapping("/status/{status}")
+    public Result<Object> startAndStopDish(@PathVariable Integer status,Long id) {
+        log.info("菜品起售停售状态:{},菜品id:{}", status, id);
+        dishService.startAndStopDish(status,id);
+        return Result.success();
+    }
 }

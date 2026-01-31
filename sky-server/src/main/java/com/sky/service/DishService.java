@@ -17,4 +17,6 @@ public interface DishService {
     DishVO getDishAndFlavorById(Long id);
 
     void updateDishAndFlavor(DishDTO dishDTO);
+
+    void startAndStopDish(Integer status, Long id);
 }
