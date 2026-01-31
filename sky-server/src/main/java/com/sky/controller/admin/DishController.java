@@ -2,6 +2,7 @@ package com.sky.controller.admin;
 
 import com.sky.dto.DishDTO;
 import com.sky.dto.DishPageQueryDTO;
+import com.sky.entity.Dish;
 import com.sky.result.PageResult;
 import com.sky.result.Result;
 import com.sky.service.DishService;
@@ -67,6 +68,7 @@ public class DishController {
 
     /**
      * 根据菜品id查询菜品及口味
+     *
      * @param id
      * @return
      */
@@ -79,6 +81,7 @@ public class DishController {
 
     /**
      * 修改菜品信息及口味
+     *
      * @param dishDTO
      * @return
      */
@@ -89,10 +92,30 @@ public class DishController {
         return Result.success();
     }
 
+    /**
+     * 菜品起售停售
+     *
+     * @param status
+     * @param id
+     * @return
+     */
     @PostMapping("/status/{status}")
-    public Result<Object> startAndStopDish(@PathVariable Integer status,Long id) {
+    public Result<Object> startAndStopDish(@PathVariable Integer status, Long id) {
         log.info("菜品起售停售状态:{},菜品id:{}", status, id);
-        dishService.startAndStopDish(status,id);
+        dishService.startAndStopDish(status, id);
         return Result.success();
+    }
+
+
+    /**
+     * 根据分类id查询菜品
+     * @param categoryId
+     * @return
+     */
+    @GetMapping("/list")
+    public Result<List<Dish>> getDishesByCategoryId(Long categoryId) {
+        log.info("根据分类id查询菜品:{}", categoryId);
+        List<Dish> dishes = dishService.getDishesByCategoryId(categoryId);
+        return Result.success(dishes);
     }
 }
