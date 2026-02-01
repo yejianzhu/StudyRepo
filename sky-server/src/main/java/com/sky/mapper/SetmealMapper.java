@@ -1,10 +1,62 @@
 package com.sky.mapper;
 
+import com.github.pagehelper.Page;
+import com.sky.annotation.AutoFill;
+import com.sky.dto.SetmealPageQueryDTO;
+import com.sky.entity.Setmeal;
+import com.sky.enumeration.OperationType;
+import com.sky.vo.SetmealVO;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
+
+import java.util.List;
 
 @Mapper
 public interface SetmealMapper {
     @Select("select count(*) from setmeal where category_id=#{id}")
     int getSetMeal(Long id);
+
+    /**
+     * 套餐分页查询
+     * @param setmealPageQueryDTO
+     * @return
+     */
+    Page<SetmealVO> pageQuery(SetmealPageQueryDTO setmealPageQueryDTO);
+
+    @AutoFill(OperationType.INSERT)
+    void insert(Setmeal setmeal);
+
+    /**
+     * 根据套餐id查询套餐状态
+     * @param ids
+     * @return
+     */
+    List<Integer> getStatusListByIds(List<Long> ids);
+
+    /**
+     * 根据套餐id删除套餐
+     * @param ids
+     */
+    void deleteSetmealByIds(List<Long> ids);
+
+    /**
+     * 根据套餐id查询出套餐信息,多表查询,需要查询category表的name字段
+     * @param id
+     * @return
+     */
+    SetmealVO getSetmealById(Long id);
+
+    /**
+     * 修改套餐信息
+     * @param setmeal
+     */
+    @AutoFill(OperationType.UPDATE)
+    void updateSetmeal(Setmeal setmeal);
+
+    /**
+     * 根据套餐id取菜品状态
+     * @param id
+     * @return
+     */
+    List<Integer> getDishStatusBySetmealId(Long id);
 }

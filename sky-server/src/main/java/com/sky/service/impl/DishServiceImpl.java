@@ -95,7 +95,7 @@ public class DishServiceImpl implements DishService {
         //判断菜品是否处于起售状态,如果有一个菜品处于起售状态,则不能删除,抛出异常
         List<Integer> statusList = dishMapper.getStatusListByIds(ids);
         for (Integer status : statusList) {
-            if (status.equals(StatusConstant.DISABLE)) {
+            if (status.equals(StatusConstant.ENABLE)) {
                 throw new DeletionNotAllowedException(MessageConstant.DISH_ON_SALE);
             }
         }
@@ -148,7 +148,7 @@ public class DishServiceImpl implements DishService {
         List<DishFlavor> dishFlavors = dishDTO.getFlavors();
         //判断一下集合是否为空,因为口味不是必须的
         if (dishFlavors != null && !dishFlavors.isEmpty()) {
-            //批量插入之前,循环赋值dishId给集合中的每一个元素
+            //批量插入之前,循环赋值菜品id给集合中的每一个元素
             //这里必须要设置口味关联的菜品id,因为前端新增口味时,会没有菜品id
             dishFlavors.forEach(dishFlavor -> {
                 dishFlavor.setDishId(dishDTO.getId());

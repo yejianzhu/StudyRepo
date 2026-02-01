@@ -4,9 +4,28 @@
 
 <mapper namespace="com.sky.mapper.SetmealDishMapper">
     <select id="getSetmealIdsByDishIds" resultType="java.lang.Long">
-        select setmeal_id from setmeal_dish where id in
+        select setmeal_id from setmeal_dish where dish_id in
         <foreach collection="ids" item="dishId" separator="," open="(" close=")">
             #{dishId}
         </foreach>
+    </select>
+
+    <insert id="insert" parameterType="com.sky.entity.SetmealDish">
+        insert into setmeal_dish(setmeal_id,dish_id,name,price,copies) values
+        <foreach collection="dishes" item="dish" separator=",">
+            (#{dish.setmealId},#{dish.dishId},#{dish.name},#{dish.price},#{dish.copies})
+        </foreach>
+    </insert>
+
+    <delete id="deleteSetmealAndDishByIds" parameterType="java.lang.Long">
+        delete from setmeal_dish where setmeal_id in
+        <foreach collection="ids" item="setmealId" separator="," open="(" close=")">
+            #{setmealId}
+        </foreach>
+    </delete>
+
+    <select id="getDishesBySetmealId" resultType="com.sky.entity.SetmealDish">
+        select id,setmeal_id,dish_id,name,price,copies from setmeal_dish
+        where setmeal_id = #{setmealId}
     </select>
 </mapper>

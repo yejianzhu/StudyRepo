@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="com.sky.mapper.SetmealMapper">
+    <select id="pageQuery" resultType="com.sky.vo.SetmealVO">
+        select setmeal.*,category.name as categoryName from setmeal join category on setmeal.category_id = category.id
+        <where>
+            <if test="name != null">and setmeal.name like concat('%',#{name},'%')</if>
+            <if test="categoryId != null">and setmeal.category_id = #{categoryId}</if>
+            <if test="status != null">and setmeal.status = #{status}</if>
+        </where>
+        order by create_time asc
+    </select>
+
+    <insert id="insert" parameterType="com.sky.entity.Setmeal" useGeneratedKeys="true" keyProperty="id">
+        insert into setmeal(category_id, name, price, status, description, image, create_time, update_time,
+                            create_user, update_user)
+        values (#{categoryId}, #{name}, #{price}, #{status}, #{description}, #{image}, #{createTime},
+                #{updateTime}, #{createUser}, #{updateUser})
+    </insert>
+
+    <select id="getStatusListByIds" resultType="java.lang.Integer">
+        select status from setmeal where id in
+        <foreach collection="ids" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </select>
+
+    <delete id="deleteSetmealByIds" parameterType="java.lang.Long">
+        delete from setmeal where id in
+        <foreach collection="ids" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="getSetmealById" resultType="com.sky.vo.SetmealVO">
+        select setmeal.id,
+               setmeal.category_id,
+               setmeal.name,
+               setmeal.price,
+               setmeal.status,
+               setmeal.description,
+               setmeal.image,
+               setmeal.update_time,
+               category.name as categoryName
+        from setmeal
+                 join category on setmeal.category_id = category.id
+        where setmeal.id = #{id}
+    </select>
+
+    <update id="updateSetmeal" parameterType="com.sky.entity.Setmeal">
+        update setmeal
+        <set>
+            <if test="categoryId != null">category_id = #{categoryId},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="price != null">price = #{price},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="image != null">image = #{image},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="createUser != null">create_user = #{createUser},</if>
+            <if test="updateUser != null">update_user = #{updateUser},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <select id="getDishStatusBySetmealId" resultType="java.lang.Integer">
+        select dish.status from setmeal,setmeal_dish,dish
+        where setmeal.id = setmeal_dish.setmeal_id and setmeal_dish.dish_id = dish.id
+        and setmeal.id = #{id}
+    </select>
+</mapper>

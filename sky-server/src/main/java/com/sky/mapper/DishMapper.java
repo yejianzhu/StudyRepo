@@ -45,7 +45,7 @@ public interface DishMapper {
     void deleteById(List<Long> ids);
 
     /**
-     * 根据菜品获取菜品销售状态
+     * 根据菜品id获取菜品销售状态
      * @param ids
      * @return
      */
