@@ -14,7 +14,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 /**
- * jwt令牌校验的拦截器
+ * 网页管理端jwt令牌校验的拦截器
  */
 @Component//将该拦截器加入IOC容器
 @Slf4j//生成日志对象
@@ -40,15 +40,6 @@ public class JwtTokenAdminInterceptor implements HandlerInterceptor {
             //当前拦截到的不是Controller的方法，直接放行
             return true;
         }
-
-        //获取请求路径(URI:资源访问路径,不包含协议和端口)
-        String requestURI = request.getRequestURI();
-        //判断是否是登录请求/login,是登录操作,放行
-        if (requestURI.contains("/login")) {
-            log.info("登录请求,放行");
-            return true;
-        }
-
         //如果是访问Controller层的方法,执行下面的代码
         //根据yml的令牌名称从请求头中获取jwt令牌
         String token = request.getHeader(jwtProperties.getAdminTokenName());

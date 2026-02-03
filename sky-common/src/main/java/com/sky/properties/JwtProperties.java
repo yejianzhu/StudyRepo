@@ -4,6 +4,9 @@ import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
+/**
+ * 配置属性类
+ */
 @Component
 @ConfigurationProperties(prefix = "sky.jwt")//自动将yml文件配置好的值自动注入属性中
 @Data

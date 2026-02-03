@@ -1,6 +1,7 @@
 package com.sky.config;
 
 import com.sky.interceptor.JwtTokenAdminInterceptor;
+import com.sky.interceptor.JwtTokenUserInterceptor;
 import com.sky.json.JacksonObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,6 +31,9 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
     //将自定义拦截器在配置类中进行依赖注入
     @Autowired
     private JwtTokenAdminInterceptor jwtTokenAdminInterceptor;
+    @Autowired
+    private JwtTokenUserInterceptor jwtTokenUserInterceptor;
+
 
     /**
      * 注册自定义拦截器
@@ -37,9 +41,15 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
      */
     protected void addInterceptors(InterceptorRegistry registry) {
         log.info("开始注册自定义拦截器...");
+        //网页管理端拦截器注册
         registry.addInterceptor(jwtTokenAdminInterceptor)
                 .addPathPatterns("/admin/**")//这些访问路径要拦截
                 .excludePathPatterns("/admin/employee/login");//这个登录路径放行
+        //小程序用户端拦截器注册
+        registry.addInterceptor(jwtTokenUserInterceptor)
+                .addPathPatterns("/user/**")//这些访问路径要拦截
+                .excludePathPatterns("/user/shop/status")//小程序端先获取店铺营业状态,再登录
+                .excludePathPatterns("/user/user/login");//这个登录路径放行
     }
 
     /**

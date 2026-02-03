@@ -38,12 +38,20 @@ logging:
 #jwt配置
 sky:
   jwt:
+    ###这是管理端令牌信息的配置
     # 设置jwt签名加密时使用的秘钥
     admin-secret-key: itcast
     # 设置jwt过期时间
     admin-ttl: 72000000
     # 设置前端传递过来的令牌名称
     admin-token-name: token
+    ###这是用户端令牌信息的配置
+    #设置jwt签名加密时使用的秘钥
+    user-secret-key: itheima
+    # 设置jwt过期时间
+    user-ttl: 72000000
+    # 设置前端传递过来的令牌名称
+    user-token-name: authentication
   #阿里云oss的配置,对应一个配置属性列
   #从开发环境yml文件中引用数据,数据不能直接放在主配置文件中
   #com.sky.properties包下看对应的参数类
@@ -52,7 +60,10 @@ sky:
     access-key-id: ${sky.alioss.access-key-id}
     access-key-secret: ${sky.alioss.access-key-secret}
     bucket-name: ${sky.alioss.bucket-name}
-
+  wechat:
+    #微信小程序信息配置,上面还有生成小程序用户令牌的配置
+    appid: ${sky.wechat.appid}
+    secret: ${sky.wechat.secret}
 
 springdoc:
   api-docs:
