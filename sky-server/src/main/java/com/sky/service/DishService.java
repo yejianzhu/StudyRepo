@@ -22,4 +22,6 @@ public interface DishService {
     void startAndStopDish(Integer status, Long id);
 
     List<Dish> getDishesByCategoryId(Long categoryId);
+
+    List<DishVO> getDishesAndFlavorsByCategoryId(Long categoryId);
 }

@@ -19,4 +19,5 @@ public interface CategoryService {
     List<Category> selectByType(Integer type);
 
     void deleteCategoryById(Long id);
+
 }

@@ -54,4 +54,19 @@
         </set>
         where id = #{id}
     </update>
+
+    <select id="getDishesAndFlavorsByCategoryId" resultType="com.sky.vo.DishVO">
+        select dish.id,
+               dish.name,
+               dish.category_id,
+               dish.price,
+               dish.image,
+               dish.description,
+               dish.status,
+               dish.update_time,
+               category.name as categoryName
+        from dish
+                 join category on dish.category_id = category.id
+        where dish.category_id = #{categoryId}
+    </select>
 </mapper>

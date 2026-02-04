@@ -55,10 +55,17 @@ public interface DishMapper {
     void updateDish(Dish dish);
 
     /**
-     * 根据分类id查询菜品集合
+     * 管理端根据分类id查询菜品集合
      * @param categoryId
      * @return
      */
     @Select("select * from dish where category_id = #{categoryId}")
     List<Dish> getDishesByCategoryId(Long categoryId);
+
+    /**
+     * 用户端根据分类id查询菜品及其口味
+     * @param categoryId
+     * @return
+     */
+    List<DishVO> getDishesAndFlavorsByCategoryId(Long categoryId);
 }

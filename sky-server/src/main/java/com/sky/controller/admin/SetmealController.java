@@ -16,7 +16,7 @@ import java.util.List;
  * 套餐管理
  */
 @Slf4j
-@RestController
+@RestController("adminSetmealController")
 @RequestMapping("/admin/setmeal")
 public class SetmealController {
     @Autowired

@@ -1,7 +1,10 @@
 package com.sky.mapper;
 
 import com.sky.entity.SetmealDish;
+import com.sky.vo.DishItemVO;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Select;
+
 import java.util.List;
 
 @Mapper
@@ -29,4 +32,11 @@ public interface SetmealDishMapper {
      * @return
      */
     List<SetmealDish> getDishesBySetmealId(Long setmealId);
+
+    /**
+     * 用户端根据套餐id查询被包含的菜品
+     * @param setmealId
+     * @return
+     */
+    List<DishItemVO> getDishItemsBySetmealId(Long setmealId);
 }

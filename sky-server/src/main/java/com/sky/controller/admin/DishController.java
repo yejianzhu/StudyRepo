@@ -17,7 +17,7 @@ import java.util.List;
  * 菜品管理
  */
 @Slf4j
-@RestController
+@RestController("adminDishController")
 @RequestMapping("/admin/dish")
 public class DishController {
 

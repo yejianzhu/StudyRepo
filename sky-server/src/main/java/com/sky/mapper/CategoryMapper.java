@@ -20,6 +20,11 @@ public interface CategoryMapper {
     @AutoFill(value = OperationType.INSERT)
     void insert(Category category);
 
+    /**
+     * 根据类型查询分类
+     * @param type
+     * @return
+     */
     List<Category> selectByType(Integer type);
 
     @Delete("delete from category where id=#{id}")

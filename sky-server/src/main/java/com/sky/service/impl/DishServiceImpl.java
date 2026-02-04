@@ -174,7 +174,7 @@ public class DishServiceImpl implements DishService {
     }
 
     /**
-     * 根据分类id查询菜品
+     * 管理端根据分类id查询菜品
      *
      * @param categoryId
      * @return
@@ -182,5 +182,23 @@ public class DishServiceImpl implements DishService {
     @Override
     public List<Dish> getDishesByCategoryId(Long categoryId) {
         return dishMapper.getDishesByCategoryId(categoryId);
+    }
+
+    /**
+     * 用户端根据分类id查询菜品及其口味
+     *
+     * @param categoryId
+     * @return
+     */
+    @Override
+    public List<DishVO> getDishesAndFlavorsByCategoryId(Long categoryId) {
+        //查询菜品集合
+        List<DishVO> dishVOS = dishMapper.getDishesAndFlavorsByCategoryId(categoryId);
+        //对于每一个菜品,查询其口味
+        for (DishVO dishVO : dishVOS) {
+            List<DishFlavor> dishFlavors = dishFlavorMapper.getFlavorsByDishId(dishVO.getId());
+            dishVO.setFlavors(dishFlavors);
+        }
+        return dishVOS;
     }
 }

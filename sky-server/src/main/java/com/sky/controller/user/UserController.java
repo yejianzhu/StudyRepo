@@ -34,6 +34,7 @@ public class UserController {
      * 实现微信用户登录
      * 登录接口的逻辑和其他接口的逻辑有些不一样
      * 记住,还要写一个小程序端的令牌拦截器,以及配置类也要增加代码!!!!!!!
+     *
      * @param userLoginDTO
      * @return
      */
@@ -55,4 +56,12 @@ public class UserController {
         return Result.success(userLoginVO);
     }
 
+    /**
+     * 退出登录
+     * @return
+     */
+    @PostMapping("/logout")
+    public Result<Object> logout() {
+        return Result.success();
+    }
 }
