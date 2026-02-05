@@ -68,5 +68,11 @@ public interface SetmealMapper {
      */
     List<Setmeal> getSetmealListByCategoryId(Setmeal setmeal);
 
-
+    /**
+     * 根据套餐id查询套餐信息
+     * @param setmealId
+     * @return
+     */
+    @Select("select * from setmeal where id=#{setmealId}")
+    Setmeal getSetmealBySetmealId(Long setmealId);
 }
