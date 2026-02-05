@@ -62,12 +62,11 @@ public interface SetmealMapper {
     List<Integer> getDishStatusBySetmealId(Long id);
 
     /**
-     * 根据分类id查询套餐集合
-     * @param categoryId
+     * 根据分类id查询套餐集合,只查询起售状态的套餐
+     * @param setmeal
      * @return
      */
-    @Select("select * from setmeal where category_id = #{categoryId}")
-    List<Setmeal> getSetmealListByCategoryId(Long categoryId);
+    List<Setmeal> getSetmealListByCategoryId(Setmeal setmeal);
 
 
 }

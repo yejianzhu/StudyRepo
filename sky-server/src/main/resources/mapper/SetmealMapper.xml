@@ -71,4 +71,12 @@
         where setmeal.id = setmeal_dish.setmeal_id and setmeal_dish.dish_id = dish.id
         and setmeal.id = #{id}
     </select>
+
+    <select id="getSetmealListByCategoryId" resultType="com.sky.entity.Setmeal">
+        select * from setmeal
+        <where>
+            <if test="categoryId != null">and category_id = #{categoryId}</if>
+            <if test="status != null">and status = #{status}</if>
+        </where>
+    </select>
 </mapper>

@@ -19,7 +19,7 @@ public class CategoryController {
     private CategoryService categoryService;
 
     /**
-     * 根据类型查询分类,type不是必须的,要用动态sql
+     * 根据类型查询分类,type不是必须的,要用动态sql,此外,只查询启用状态的分类(sql语句实现)
      * @param type
      * @return
      */

@@ -172,14 +172,14 @@ public class SetmealServiceImpl implements SetmealService {
     }
 
     /**
-     * 根据分类id查询套餐集合
+     * 根据分类id查询套餐集合,只查询起售状态的套餐
      *
-     * @param categoryId
+     * @param setmeal
      * @return
      */
     @Override
-    public List<Setmeal> getSetmealListByCategoryId(Long categoryId) {
-        return setmealMapper.getSetmealListByCategoryId(categoryId);
+    public List<Setmeal> getSetmealListByCategoryId(Setmeal setmeal) {
+        return setmealMapper.getSetmealListByCategoryId(setmeal);
     }
 
     /**

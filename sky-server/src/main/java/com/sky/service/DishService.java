@@ -23,5 +23,5 @@ public interface DishService {
 
     List<Dish> getDishesByCategoryId(Long categoryId);
 
-    List<DishVO> getDishesAndFlavorsByCategoryId(Long categoryId);
+    List<DishVO> getDishesAndFlavorsByCategoryId(Dish dish);
 }

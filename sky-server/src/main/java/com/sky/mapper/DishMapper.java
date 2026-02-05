@@ -63,9 +63,9 @@ public interface DishMapper {
     List<Dish> getDishesByCategoryId(Long categoryId);
 
     /**
-     * 用户端根据分类id查询菜品及其口味
-     * @param categoryId
+     * 用户端根据分类id查询菜品及其口味,只查询起售的菜品
+     * @param dish
      * @return
      */
-    List<DishVO> getDishesAndFlavorsByCategoryId(Long categoryId);
+    List<DishVO> getDishesAndFlavorsByCategoryId(Dish dish);
 }

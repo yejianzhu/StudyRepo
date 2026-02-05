@@ -22,7 +22,7 @@ public interface SetmealService {
 
     void startAndStop(Integer status, Long id);
 
-    List<Setmeal> getSetmealListByCategoryId(Long categoryId);
+    List<Setmeal> getSetmealListByCategoryId(Setmeal setmeal);
 
     List<DishItemVO> getDishItemsBySetmealId(Long id);
 }

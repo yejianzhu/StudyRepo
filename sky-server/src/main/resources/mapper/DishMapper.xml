@@ -57,16 +57,19 @@
 
     <select id="getDishesAndFlavorsByCategoryId" resultType="com.sky.vo.DishVO">
         select dish.id,
-               dish.name,
-               dish.category_id,
-               dish.price,
-               dish.image,
-               dish.description,
-               dish.status,
-               dish.update_time,
-               category.name as categoryName
+        dish.name,
+        dish.category_id,
+        dish.price,
+        dish.image,
+        dish.description,
+        dish.status,
+        dish.update_time,
+        category.name as categoryName
         from dish
-                 join category on dish.category_id = category.id
-        where dish.category_id = #{categoryId}
+        join category on dish.category_id = category.id
+        <where>
+            <if test="categoryId != null">and dish.category_id = #{categoryId}</if>
+            <if test="status != null">and dish.status=#{status}</if>
+        </where>
     </select>
 </mapper>

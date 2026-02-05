@@ -185,15 +185,15 @@ public class DishServiceImpl implements DishService {
     }
 
     /**
-     * 用户端根据分类id查询菜品及其口味
+     * 用户端根据分类id查询菜品及其口味,只查询起售的菜品
      *
-     * @param categoryId
+     * @param dish
      * @return
      */
     @Override
-    public List<DishVO> getDishesAndFlavorsByCategoryId(Long categoryId) {
+    public List<DishVO> getDishesAndFlavorsByCategoryId(Dish dish) {
         //查询菜品集合
-        List<DishVO> dishVOS = dishMapper.getDishesAndFlavorsByCategoryId(categoryId);
+        List<DishVO> dishVOS = dishMapper.getDishesAndFlavorsByCategoryId(dish);
         //对于每一个菜品,查询其口味
         for (DishVO dishVO : dishVOS) {
             List<DishFlavor> dishFlavors = dishFlavorMapper.getFlavorsByDishId(dishVO.getId());

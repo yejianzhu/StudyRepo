@@ -9,8 +9,9 @@ import com.sky.service.DishService;
 import com.sky.vo.DishVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
 /**
@@ -31,6 +32,7 @@ public class DishController {
      * @return
      */
     @PostMapping
+    @CacheEvict(cacheNames = "dishCache", key = "#dishDTO.categoryId")
     public Result addDishAndFlavor(@RequestBody DishDTO dishDTO) {
         log.info("新增菜品:{}", dishDTO);
         dishService.addDishAndFlavor(dishDTO);
@@ -59,6 +61,7 @@ public class DishController {
      * @return
      */
     @DeleteMapping
+    @CacheEvict(cacheNames = "dishCache", allEntries = true)
     public Result<Object> deleteDishAndFlavor(@RequestParam List<Long> ids) {
         log.info("批量删除菜品:{}", ids);
         dishService.deleteDishAndFlavor(ids);
@@ -86,6 +89,7 @@ public class DishController {
      * @return
      */
     @PutMapping
+    @CacheEvict(cacheNames = "dishCache", allEntries = true)
     public Result updateDishAndFlavor(@RequestBody DishDTO dishDTO) {
         log.info("修改菜品:{}", dishDTO);
         dishService.updateDishAndFlavor(dishDTO);
@@ -100,6 +104,7 @@ public class DishController {
      * @return
      */
     @PostMapping("/status/{status}")
+    @CacheEvict(cacheNames = "dishCache", allEntries = true)
     public Result<Object> startAndStopDish(@PathVariable Integer status, Long id) {
         log.info("菜品起售停售状态:{},菜品id:{}", status, id);
         dishService.startAndStopDish(status, id);
@@ -109,6 +114,7 @@ public class DishController {
 
     /**
      * 根据分类id查询菜品
+     *
      * @param categoryId
      * @return
      */
