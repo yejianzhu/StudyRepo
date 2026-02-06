@@ -47,12 +47,26 @@ public class ShoppingCartController {
 
     /**
      * 清空购物车
+     *
      * @return
      */
     @DeleteMapping("/clean")
     public Result<Object> cleanShoppingCart() {
         log.info("清空购物车");
         shoppingCartService.cleanShoppingCart();
+        return Result.success();
+    }
+
+    /**
+     * 删除一件购物车商品
+     *
+     * @param shoppingCartDTO
+     * @return
+     */
+    @PostMapping("/sub")
+    public Result<Object> deleteShoppingCartItem(@RequestBody ShoppingCartDTO shoppingCartDTO) {
+        log.info("删除购物车商品项:{}", shoppingCartDTO);
+        shoppingCartService.deleteShoppingCartItem(shoppingCartDTO);
         return Result.success();
     }
 }

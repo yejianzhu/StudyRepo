@@ -19,7 +19,7 @@ public interface ShoppingCartMapper {
     List<ShoppingCart> selectShoppingCartList(ShoppingCart shoppingCart);
 
     /**
-     * 商品数量加1
+     * 修改商品数量
      * @param cart
      */
     @Update("update shopping_cart set number = #{number} where id = #{id}")
@@ -39,4 +39,11 @@ public interface ShoppingCartMapper {
      */
     @Delete("delete from shopping_cart where user_id = #{userId}")
     void cleanShoppingCartByUserId(Long userId);
+
+    /**
+     * 根据用户id以及菜品id或套餐id删除一件购物车商品
+     * @param cart
+     */
+    @Delete("delete from shopping_cart where id =#{id}")
+    void deleteShoppingCartItem(ShoppingCart cart);
 }

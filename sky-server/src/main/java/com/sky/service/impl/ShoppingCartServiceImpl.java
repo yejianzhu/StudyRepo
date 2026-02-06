@@ -93,4 +93,31 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
         Long userId = BaseContext.getCurrentId();
         shoppingCartMapper.cleanShoppingCartByUserId(userId);
     }
+
+    /**
+     * 删除一个购物车商品项
+     *
+     * @param shoppingCartDTO
+     */
+    @Override
+    public void deleteShoppingCartItem(ShoppingCartDTO shoppingCartDTO) {
+        //查询指定商品项,这个场景下只查出一条记录
+        ShoppingCart shoppingCartItem = new ShoppingCart();
+        BeanUtils.copyProperties(shoppingCartDTO, shoppingCartItem);//对象属性拷贝
+        shoppingCartItem.setUserId(BaseContext.getCurrentId());
+        List<ShoppingCart> shoppingCarts = shoppingCartMapper.selectShoppingCartList(shoppingCartItem);
+        if (shoppingCarts != null && !shoppingCarts.isEmpty()) {
+            ShoppingCart cart = shoppingCarts.get(0);
+            //判断商品数量,决定操作类型
+            if (cart.getNumber() > 1) {
+                //如果大于1,update操作,使商品数量减1
+                cart.setNumber(cart.getNumber() - 1);
+                shoppingCartMapper.updateNumber(cart);
+            } else {
+                //如果小于等于1,delete操作,从表中删除记录
+                shoppingCartMapper.deleteShoppingCartItem(cart);
+            }
+        }
+
+    }
 }
