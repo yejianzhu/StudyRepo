@@ -64,7 +64,13 @@ sky:
     #微信小程序信息配置,上面还有生成小程序用户令牌的配置
     appid: ${sky.wechat.appid}
     secret: ${sky.wechat.secret}
-
+#    mchid: ${sky.wechat.mchid}
+#    mch-serial-no: ${sky.wechat.mch-serial-no}
+#    private-key-file-path: ${sky.wechat.private-key-file-path}
+#    api-v3-key: ${sky.wechat.api-v3-key}
+#    we-chat-pay-cert-file-path: ${sky.wechat.we-chat-pay-cert-file-path}
+#    notify-url: ${sky.wechat.notify-url}
+#    refund-notify-url: ${sky.wechat.refund-notify-url}
 springdoc:
   api-docs:
     #OpenAPI JSON端点路径(默认'/v3/api-docs')

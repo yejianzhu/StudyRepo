@@ -9,6 +9,7 @@ public interface UserMapper {
 
     /**
      * 根据openid查询微信用户
+     *
      * @param openid
      * @return
      */
@@ -17,7 +18,11 @@ public interface UserMapper {
 
     /**
      * 新增微信用户
+     *
      * @param user
      */
     void insert(User user);
+
+    @Select("select * from user where id = #{userId}")
+    User getById(Long userId);
 }

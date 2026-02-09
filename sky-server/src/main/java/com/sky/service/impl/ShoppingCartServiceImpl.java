@@ -15,6 +15,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -66,7 +67,9 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
             }
             shoppingCart.setNumber(1);//第一次添加,数量为1
             shoppingCart.setCreateTime(LocalDateTime.now());
-            shoppingCartMapper.insert(shoppingCart);
+            List<ShoppingCart> shoppingCartList = new ArrayList<ShoppingCart>();
+            shoppingCartList.add(shoppingCart);
+            shoppingCartMapper.insert(shoppingCartList);
         }
     }
 
