@@ -1,5 +1,6 @@
 package com.sky.controller.admin;
 
+import com.aliyuncs.http.HttpResponse;
 import com.sky.result.Result;
 import com.sky.service.ReportService;
 import com.sky.vo.*;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpServletResponse;
 import java.time.LocalDate;
 
 /**
@@ -78,4 +80,15 @@ public class ReportController {
         return Result.success(salesTop10ReportVO);
     }
 
+
+    /**
+     * 报表导出,因为要将报表传给客户端,但该方法没有返回值,所以需要使用HttpServletResponse类
+     * HttpServletResponse类已经加入IOC容器,在方法参数中,依赖注入
+     *
+     * @param response
+     */
+    @GetMapping("/export")
+    public void export(HttpServletResponse response) {
+        reportService.exportBusinessData(response);
+    }
 }
