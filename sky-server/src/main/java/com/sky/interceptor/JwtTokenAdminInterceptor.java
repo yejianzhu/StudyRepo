@@ -34,10 +34,10 @@ public class JwtTokenAdminInterceptor implements HandlerInterceptor {
      */
     //preHandle访问资源前调用该方法
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
-        //判断当前拦截到的是Controller的方法还是其他静态资源
+        //判断当前拦截到的请求,是访问Controller的方法还是其他静态资源
         //HandlerMethod:springMVC将controller层的方法打包到该类中
         if (!(handler instanceof HandlerMethod)) {
-            //当前拦截到的不是Controller的方法，直接放行
+            //当前拦截到的请求不是访问Controller的方法，直接放行
             return true;
         }
         //如果是访问Controller层的方法,执行下面的代码

@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 /**
  * 配置属性类
  */
-@Component
+@Component//放进IOC容器管理
 @ConfigurationProperties(prefix = "sky.jwt")//自动将yml文件配置好的值自动注入属性中
 @Data
 public class JwtProperties {

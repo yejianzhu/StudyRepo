@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Setmeal implements Serializable {
-
+    //序列化版本号,需要写死,不然序列化和反序列化可能会失败,实体类一定要写这个变量!!!
     private static final long serialVersionUID = 1L;
 
     private Long id;

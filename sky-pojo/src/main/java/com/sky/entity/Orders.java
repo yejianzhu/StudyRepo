@@ -17,7 +17,8 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Orders implements Serializable {
-
+    //序列化版本号,需要写死,不然序列化和反序列化可能会失败,实体类一定要写这个变量!!!
+    private static final long serialVersionUID = 1L;
     /**
      * 订单状态 1待付款 2待接单 3已接单 4派送中 5已完成 6已取消
      */
@@ -35,7 +36,6 @@ public class Orders implements Serializable {
     public static final Integer PAID = 1;
     public static final Integer REFUND = 2;
 
-    private static final long serialVersionUID = 1L;
 
     private Long id;
 

@@ -25,17 +25,15 @@ import java.util.Map;
  * 员工管理
  */
 @Tag(name = "员工管理接口")//swagger注解
-@RestController
-@RequestMapping("/admin/employee")
+@RestController//controller层要添加这个注解,将此类加入IOC容器
+@RequestMapping("/admin/employee")//该注解用于绑定资源访问路径
 @Slf4j//自动生成log对象,进行日志输出,无需再手动声明
 public class EmployeeController {
-
+    //依赖注入,从IOC容器中取出实例对象
     @Autowired
     private EmployeeService employeeService;
     @Autowired
     private JwtProperties jwtProperties;//该类为yml配置绑定类,获取yml文件的数据,这个类主要用于生成令牌
-    private int id;
-
     /**
      * 登录功能
      * 注意!注意!注意!客户端登录网站时,拦截器会校验令牌是否合法
@@ -98,7 +96,6 @@ public class EmployeeController {
 
     /**
      * 员工分页查询
-     * 请求参数可以放在Restful风格URL中(路径参数或请求参数两种形式)和请求体中,该方法的请求参数就是放在请求体中
      *
      * @param employeePageQueryDTO
      * @return Result<PageResult>
@@ -114,7 +111,7 @@ public class EmployeeController {
     /**
      * 启用禁用员工账号
      *
-     * @param status 员工账号状态,为路径参数,在URL中,使用@PathVariable注解
+     * @param status 员工账号状态,为路径参数,在URL中,使用@PathVariable注解,以区别于查询参数
      * @param id     被操作的员工id,为查询参数,传递到后端时,一样在URL,但Restful风格的URL中@PostMapping等注解只关注路径,不需要展示出来
      * @return Result
      */

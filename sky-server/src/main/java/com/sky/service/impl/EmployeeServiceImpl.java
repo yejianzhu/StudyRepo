@@ -26,7 +26,6 @@ import org.springframework.util.DigestUtils;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import static com.sky.constant.PasswordConstant.DEFAULT_PASSWORD;
 
 @Service
 public class EmployeeServiceImpl implements EmployeeService {
@@ -44,7 +43,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         String username = employeeLoginDTO.getUsername();
         String password = employeeLoginDTO.getPassword();
 
-        //1、根据用户名查询数据库中的数据
+        //1、根据用户名查询数据库中的数据,数据库中username字段有唯一约束
         Employee employee = employeeMapper.getByUsername(username);
 
         //2、处理各种异常情况（用户名不存在、密码不对、账号被锁定）
@@ -61,7 +60,7 @@ public class EmployeeServiceImpl implements EmployeeService {
             //密码错误,抛出异常
             throw new PasswordErrorException(MessageConstant.PASSWORD_ERROR);
         }
-
+        //判断账号状态
         if (employee.getStatus().equals(StatusConstant.DISABLE)) {
             //账号被锁定,抛出异常
             throw new AccountLockedException(MessageConstant.ACCOUNT_LOCKED);

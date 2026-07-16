@@ -1,19 +1,23 @@
 #项目主配置文件
+
+#项目启动后监听8080端口,即指定后端项目的端口
 server:
   port: 8080
 
 spring:
   profiles:
-    active: dev
+    active: dev #多环境配置,项目可以自动加载其他yml文件的数据
   main:
-    allow-circular-references: true
+    allow-circular-references: true #允许循环依赖（比如 A 类注入 B，B 类注入 A）
   datasource:
+    #德鲁伊连接池,需要引入依赖
     druid:
       #从开发环境yml文件中引用数据,数据不能直接放在主配置文件中
       driver-class-name: ${sky.datasource.driver-class-name}
       url: jdbc:mysql://${sky.datasource.host}:${sky.datasource.port}/${sky.datasource.database}?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
       username: ${sky.datasource.username}
       password: ${sky.datasource.password}
+  #redis的配置
   redis:
     host: ${sky.redis.host}
     port: ${sky.redis.port}
@@ -21,19 +25,24 @@ spring:
     database: ${sky.redis.database} #Redis有16个数据库,这里配置使用第一个数据库
 #mtbatis配置
 mybatis:
-  #mapper配置文件:xml配置文件都要在yml文件中配置
+  # 扫描所有XML映射文件,加载resources/mapper下的所有 SQL XML 文件
   mapper-locations: classpath:mapper/*.xml
+  # 实体类别名包，简化XML写法,实体类不用写全类名，直接用类名
   type-aliases-package: com.sky.entity
   configuration:
     #开启驼峰命名
     map-underscore-to-camel-case: true
 #日志配置
+#springboot已经自动配置好了Logback日志,写配置文件,然后直接用就行,不需要再加依赖
 logging:
   level:
     com:
       sky:
+        #打印 DAO 层的完整 SQL
         mapper: debug
+        #打印service层的普通日志，不输出调试(debug)信息，避免日志泛滥
         service: info
+        #打印controller层的普通日志，不输出调试信息，避免日志泛滥
         controller: info
 #jwt配置
 sky:
@@ -71,6 +80,7 @@ sky:
 #    we-chat-pay-cert-file-path: ${sky.wechat.we-chat-pay-cert-file-path}
 #    notify-url: ${sky.wechat.notify-url}
 #    refund-notify-url: ${sky.wechat.refund-notify-url}
+#Swagger配置
 springdoc:
   api-docs:
     #OpenAPI JSON端点路径(默认'/v3/api-docs')

@@ -18,7 +18,7 @@ import java.time.LocalDateTime;
  * 该类为实现公共字段自动填充的切面类
  */
 @Slf4j
-@Aspect//标识该类的切面类
+@Aspect//标识该类为切面类
 @Component//将该切面类加入IOC容器
 public class AutoFillAspect {
     /**
