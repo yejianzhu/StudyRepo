@@ -4,3 +4,6 @@
 *.class
 *Test.java
 **/test/
+
+# 忽略开发环境的敏感配置文件
+sky-server/src/main/resources/application-dev.yml
